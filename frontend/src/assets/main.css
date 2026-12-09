@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", sans-serif;
+  --font-display: Georgia, serif;
+  --color-page: light-dark(#f1f4fa, #101929);
+  --color-surface: light-dark(#ffffff, #19273c);
+  --color-ink: light-dark(#142641, #eaf1ff);
+  --color-muted: light-dark(#52647d, #adbed7);
+  --color-line: light-dark(#ccd6e5, #384963);
+  --color-accent: light-dark(#203f70, #aac7ff);
+  --color-on-accent: light-dark(#ffffff, #102444);
+  --color-danger: light-dark(#a43237, #ffabad);
+  --shadow-panel:
+    0 2px 5px rgb(11 28 54 / 0.05), 0 14px 36px -26px rgb(11 28 54 / 0.38);
+  --animate-note-pop: note-pop 0.28s ease-out;
+  --animate-appear: appear 0.18s ease-out;
+  @keyframes note-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(12px) scale(0.94);
+    }
+    72% {
+      opacity: 1;
+      transform: translateY(-1px) scale(1.012);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+}
+
+@utility frame {
+  @apply mx-auto w-[90%] max-w-[1120px];
+}
+@utility display {
+  @apply font-display tracking-[-.04em] leading-[1.15];
+}
+@utility button-base {
+  @apply rounded-[.55rem] px-4 py-2.5 text-[.9rem] font-semibold enabled:hover:brightness-95;
+}
+@utility primary {
+  @apply button-base bg-accent text-on-accent;
+}
+@utility secondary {
+  @apply button-base border border-line bg-surface;
+}
+@utility danger {
+  @apply button-base border border-current text-danger;
+}
+@utility panel {
+  @apply rounded-2xl border border-line bg-surface shadow-panel;
+}
+@utility field {
+  @apply grid gap-2 font-semibold;
+}
+@utility field-input {
+  @apply w-full rounded-lg border border-line bg-page px-3 py-2.5 font-normal;
+}
+@utility empty {
+  @apply mt-6 rounded-2xl border border-dashed border-line bg-surface px-4 py-16 text-center;
+}
+@utility book-pattern {
+  @apply relative isolate overflow-hidden bg-[linear-gradient(115deg,#102646,#203e68_72%,#304f7b)] text-[#f5f7ff]
+    before:absolute before:inset-0 before:-z-10 before:opacity-60
+    before:bg-[repeating-radial-gradient(ellipse_at_112%_125%,transparent_0_21px,#799bca55_22px,transparent_23px_36px)];
+}
+@utility rich-control {
+  @apply min-h-8 border border-line bg-surface px-2 py-1 text-xs;
+}

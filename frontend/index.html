@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="scheme-light data-[theme=dark]:scheme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Note Manager</title>
+    <script>
+      let theme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      try {
+        theme = localStorage.getItem("notes-theme") || theme;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-page bg-[radial-gradient(ellipse_at_90%_0%,color-mix(in_srgb,var(--color-accent)_8%,transparent),transparent_46rem)] font-sans text-ink motion-safe:transition-colors motion-safe:duration-250 motion-safe:[&_:where(div,form,dialog,button,input,select,li,p,label,time,header)]:transition-colors motion-safe:[&_:where(div,form,dialog,button,input,select,li,p,label,time,header)]:duration-250 [&_button]:cursor-pointer [&_button:disabled]:cursor-default [&_button:disabled]:opacity-55 [&_:where(button,select,input,textarea):focus-visible]:outline-2 [&_:where(button,select,input,textarea):focus-visible]:outline-offset-3 [&_:where(button,select,input,textarea):focus-visible]:outline-accent"
+  >
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
