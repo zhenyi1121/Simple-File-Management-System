@@ -1,5 +1,7 @@
 # Note Manager
 
+[Open the live Note Manager app](https://simple-file-management-system.onrender.com/)
+
 A small app for writing, editing, searching, and deleting text notes. Sign up or log in to open your notebook. Search by title or content and sort by title or update time. Click a note to edit it. Deleting a note requires confirmation. The theme follows the device preference on first use and remembers your choice in this browser.
 
 ## Project layout
