@@ -41,7 +41,7 @@
   @apply mx-auto w-[90%] max-w-[1120px];
 }
 @utility display {
-  @apply font-display tracking-[-.04em] leading-[1.15];
+  @apply font-display font-bold tracking-[-.04em] leading-[1.15];
 }
 @utility button-base {
   @apply rounded-[.55rem] px-4 py-2.5 text-[.9rem] font-semibold enabled:hover:brightness-95;

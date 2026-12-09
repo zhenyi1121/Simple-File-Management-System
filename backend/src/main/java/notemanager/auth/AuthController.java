@@ -29,7 +29,7 @@ public class AuthController {
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
     public User signup(@Valid @RequestBody Credentials data, HttpServletRequest request) {
-        var account = new Account(data.username().toLowerCase(Locale.ROOT), Passwords.encode(data.password()));
+        var account = new Account(data.username(), Passwords.encode(data.password()));
         try {
             accounts.saveAndFlush(account);
         } catch (DataIntegrityViolationException e) {
@@ -43,13 +43,17 @@ public class AuthController {
         var account = accounts.findByUsername(data.username().toLowerCase(Locale.ROOT))
             .filter(a -> Passwords.matches(data.password(), a.passwordHash))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        if (account.displayUsername == null) {
+            accounts.setInitialDisplayUsername(account.id, data.username());
+            account = accounts.findById(account.id).orElseThrow();
+        }
         return startSession(account, request);
     }
 
     private User startSession(Account account, HttpServletRequest request) {
         var previous = request.getSession(false);
         if (previous != null) previous.invalidate();
-        var user = new User(account.id, account.username);
+        var user = new User(account.id, account.displayUsername);
         request.getSession().setAttribute("user", user);
         return user;
     }

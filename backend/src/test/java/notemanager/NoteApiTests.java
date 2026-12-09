@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class NoteApiTests {
     @Autowired MockMvc api;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     private MockHttpSession signup(String name) throws Exception {
         return (MockHttpSession) api.perform(post("/api/auth/signup").contentType("application/json")
@@ -55,9 +56,19 @@ class NoteApiTests {
     }
 
     @Test
+    void legacyAccountKeepsSpellingFromFirstSuccessfulLogin() throws Exception {
+        signup("returning");
+        jdbc.update("update accounts set display_username = null where username = ?", "returning");
+        for (String spelling : new String[] { "Returning", "RETURNING" }) {
+            api.perform(post("/api/auth/login").contentType("application/json").content(credentials(spelling)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("Returning"));
+        }
+    }
+
+    @Test
     void accountLifecycle() throws Exception {
         var session = signup("Alice");
-        api.perform(get("/api/auth/me").session(session)).andExpect(jsonPath("$.username").value("alice"));
+        api.perform(get("/api/auth/me").session(session)).andExpect(jsonPath("$.username").value("Alice"));
         api.perform(post("/api/auth/signup").contentType("application/json").content(credentials("ALICE")))
             .andExpect(status().isConflict());
         api.perform(post("/api/auth/logout").session(session)).andExpect(status().isNoContent());
@@ -65,7 +76,7 @@ class NoteApiTests {
         api.perform(post("/api/auth/login").contentType("application/json")
                 .content(credentials("alice").replace("test-password", "incorrect-password")))
             .andExpect(status().isUnauthorized());
-        api.perform(post("/api/auth/login").contentType("application/json").content(credentials("Alice")))
-            .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("alice"));
+        api.perform(post("/api/auth/login").contentType("application/json").content(credentials("alice")))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("Alice"));
     }
 }
